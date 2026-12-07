@@ -12,10 +12,10 @@
 
 ## 刷写
 
-下载 [`release/cellrelay-qdc507-0.9.6.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
+下载 [`release/cellrelay-qdc507-0.9.9.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
 
 ```sh
-shasum -a 256 -c release/SHA256SUMS
+(cd release && shasum -a 256 -c SHA256SUMS)
 ```
 
 网卡用 USB 接电脑，确认 adb 能看到它：
@@ -28,7 +28,7 @@ adb devices -l
 
 ```sh
 adb shell 'umask 077 && mkdir -p /usrdata/cellrelay-stage'
-adb push release/cellrelay-qdc507-0.9.6.tar.gz /usrdata/cellrelay-stage/kit.tgz
+adb push release/cellrelay-qdc507-0.9.9.tar.gz /usrdata/cellrelay-stage/kit.tgz
 adb shell 'cd /usrdata/cellrelay-stage && tar -xzf kit.tgz && sh install.sh check /usrdata/cellrelay'
 ```
 
