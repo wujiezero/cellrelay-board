@@ -99,6 +99,10 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 
 卸载：`cellrelay.init stop`，按上面的方法临时改可写后删除 `/etc/rc5.d/S99cellrelay-agent`，再删除 `/usrdata/cellrelay`。
 
+## 用安卓手机当网卡（测试版）
+
+已 root（KernelSU）、Android 12 或更新的安卓手机也能当网卡用：下载 [`release/cellrelay-android-0.3.2.apk`](release/)，核对校验值（见 `release/SHA256SUMS`）后安装，打开 App 按“权限与授权”逐项授权，再点“启动中继”，然后在 iPhone 上配对。它不接管系统电话和短信，停止中继后手机照常使用。
+
 ## 配置目录里的文件
 
 安装目录（`/usrdata/cellrelay` 或 `/data/cellrelay`）既放程序，也放配置。安装脚本会建立 `cellrelay-modem` 和 `cellrelay-voice` 两个指向主程序的链接，并写入 `modem-watch`（启用内置基带事件监视和纯供电拨号）与 `voice-setup`（启用开机语音准备）。删掉这两个文件即可关闭对应功能。
@@ -107,6 +111,7 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 
 ## 版本记录
 
+- 安卓 0.3.2（测试版）：首次公开发布。修复通话时对方听到的声音断断续续，修复转发短信超时。
 - 0.9.10：修复通话时对方听到你的声音断断续续。iPhone 每 100 毫秒交一批声音，网卡旧版本在两批之间的空档里补静音，约八分之一的声音被顶掉；现在网卡按自己的节拍均匀送出。
 
 ## 许可
