@@ -12,7 +12,9 @@
 
 ## 刷写
 
-下载 [`release/cellrelay-qdc507-0.9.9.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
+最新版本是 0.9.10（`release/latest.json` 里记着当前版本和校验值）。也可以直接用网页刷写：用 Chrome 或 Edge 打开 [cellrelay.cihsaka.com/board](https://cellrelay.cihsaka.com/board/)，网卡接电脑后点“连接网卡”“安装或更新”。
+
+手动刷写时，下载 [`release/cellrelay-qdc507-0.9.10.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
 
 ```sh
 (cd release && shasum -a 256 -c SHA256SUMS)
@@ -28,7 +30,7 @@ adb devices -l
 
 ```sh
 adb shell 'umask 077 && mkdir -p /usrdata/cellrelay-stage'
-adb push release/cellrelay-qdc507-0.9.9.tar.gz /usrdata/cellrelay-stage/kit.tgz
+adb push release/cellrelay-qdc507-0.9.10.tar.gz /usrdata/cellrelay-stage/kit.tgz
 adb shell 'cd /usrdata/cellrelay-stage && tar -xzf kit.tgz && sh install.sh check /usrdata/cellrelay'
 ```
 
@@ -102,6 +104,10 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 安装目录（`/usrdata/cellrelay` 或 `/data/cellrelay`）既放程序，也放配置。安装脚本会建立 `cellrelay-modem` 和 `cellrelay-voice` 两个指向主程序的链接，并写入 `modem-watch`（启用内置基带事件监视和纯供电拨号）与 `voice-setup`（启用开机语音准备）。删掉这两个文件即可关闭对应功能。
 
 其他可选文件：`data-policy` 写 `0` 时不自动拨号；`audio-playback-device`、`audio-capture-device`、`audio-period`、`audio-periods` 可调整通话音频的设备和缓冲；`voice-driver-dir` 指定语音驱动目录；`esim-helper` 指定外部 LPA 程序（本程序能读出 eSIM 卡里的号码列表，下载、切换号码等写卡操作需要单独的 LPA）。
+
+## 版本记录
+
+- 0.9.10：修复通话时对方听到你的声音断断续续。iPhone 每 100 毫秒交一批声音，网卡旧版本在两批之间的空档里补静音，约八分之一的声音被顶掉；现在网卡按自己的节拍均匀送出。
 
 ## 许可
 
