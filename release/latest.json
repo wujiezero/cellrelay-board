@@ -6,9 +6,9 @@
     "size": 602137
   },
   "android": {
-    "version": "0.3.2",
-    "file": "cellrelay-android-0.3.2.apk",
-    "sha256": "d934d02f67bd9c5983ce5600fb6a68d721563d294b83dddeeb16491ac631cd39",
-    "size": 756399
+    "version": "0.3.5",
+    "file": "cellrelay-android-0.3.5.apk",
+    "sha256": "71ebcf8c95e939479f63dd434f1071032177a28aa30e1cb32e74f03225de9178",
+    "size": 772873
   }
 }

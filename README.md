@@ -101,7 +101,7 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 
 ## 用安卓手机当网卡（测试版）
 
-已 root（KernelSU）、Android 12 或更新的安卓手机也能当网卡用：下载 [`release/cellrelay-android-0.3.2.apk`](release/)，核对校验值（见 `release/SHA256SUMS`）后安装，打开 App 按“权限与授权”逐项授权，再点“启动中继”，然后在 iPhone 上配对。它不接管系统电话和短信，停止中继后手机照常使用。
+已 root（KernelSU）、Android 12 或更新的安卓手机也能当网卡用：下载 [`release/cellrelay-android-0.3.5.apk`](release/)，核对校验值（见 `release/SHA256SUMS`）后安装，打开 App 按“权限与授权”逐项授权，再点“启动中继”，然后在 iPhone 上配对。0.3.5 起可在“转发功能”里分别开关来电、去电、短信收发和开机启动（有“全部转发”“只转短信”“只转电话”三个预设），界面改为多彩配色。它不接管系统电话和短信，停止中继后手机照常使用。
 
 ## 配置目录里的文件
 
@@ -111,6 +111,9 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 
 ## 版本记录
 
+- 安卓 0.3.5（测试版）：转发功能开关与多彩界面；待机唤醒锁用完即放；通话延迟降低，通话音频可走 v4 UDP 直连。
+- 安卓 0.3.4（测试版）：待机省电改造——去掉常驻唤醒锁，心跳改用 root 唤醒闹钟。
+- 安卓 0.3.3（测试版）：修复锁屏、退后台后离线；显示运营商与信号。
 - 安卓 0.3.2（测试版）：首次公开发布。修复通话时对方听到的声音断断续续，修复转发短信超时。
 - 0.9.10：修复通话时对方听到你的声音断断续续。iPhone 每 100 毫秒交一批声音，网卡旧版本在两批之间的空档里补静音，约八分之一的声音被顶掉；现在网卡按自己的节拍均匀送出。
 
