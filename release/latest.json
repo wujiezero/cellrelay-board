@@ -1,9 +1,9 @@
 {
   "board": {
-    "version": "0.9.14",
-    "file": "cellrelay-qdc507-0.9.14.tar.gz",
-    "sha256": "abcfa73acc452a0b83e8f3a568c2af6857ae7320304801396a07e8ff0a478499",
-    "size": 609794
+    "version": "0.9.15",
+    "file": "cellrelay-qdc507-0.9.15.tar.gz",
+    "sha256": "c343a994cee6f7ffd8b723c80297347219e17a926aed75f3a4fef881c825ed03",
+    "size": 890083
   },
   "android": {
     "version": "0.3.7",

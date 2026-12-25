@@ -8,13 +8,13 @@
 
 需要一块 QDC507（MDM9607，Linux 3.18.44，ARMv7），已开启 root ADB；一台装有 `adb` 的电脑；一张开通了语音、短信和数据的 SIM 卡；一部装好 CellRelay App 的 iPhone。
 
-**语音驱动。** 通话音频需要模块厂商的两个内核驱动 `qdc507_aprv3.ko` 和 `qdc507_voice.ko`。它们不是本项目的代码，本仓库不分发。如果你的网卡以前装过 module-web 0.3.43，它们就在 `/usrdata/qdc-web/standalone/voice/`。没有这两个文件时，短信和来电提醒照常可用，只是 App 里的通话没有声音。
+**语音驱动。** 通话音频需要两个内核驱动 `qdc507_aprv3.ko` 和 `qdc507_voice.ko`。从 0.9.15 起安装包已经带上，安装时会自动放进配置目录的 `voice/` 并在启动后加载，不用另外准备。旧版安装包不含驱动：装过 module-web 0.3.43 的网卡可以从 `/usrdata/qdc-web/standalone/voice/` 拷贝。没有驱动时短信和来电提醒照常可用，只是 App 里的通话没有声音。
 
 ## 刷写
 
-最新版本是 0.9.14（`release/latest.json` 里记着当前版本和校验值）。也可以直接用网页刷写：用 Chrome 或 Edge 打开 [cellrelay.cihsaka.com/board](https://cellrelay.cihsaka.com/board/)，网卡接电脑后点“连接网卡”“安装或更新”。
+最新版本是 0.9.15（`release/latest.json` 里记着当前版本和校验值）。也可以直接用网页刷写：用 Chrome 或 Edge 打开 [cellrelay.cihsaka.com/board](https://cellrelay.cihsaka.com/board/)，网卡接电脑后点“连接网卡”“安装或更新”。
 
-手动刷写时，下载 [`release/cellrelay-qdc507-0.9.14.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
+手动刷写时，下载 [`release/cellrelay-qdc507-0.9.15.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
 
 ```sh
 (cd release && shasum -a 256 -c SHA256SUMS)
@@ -30,7 +30,7 @@ adb devices -l
 
 ```sh
 adb shell 'umask 077 && mkdir -p /usrdata/cellrelay-stage'
-adb push release/cellrelay-qdc507-0.9.14.tar.gz /usrdata/cellrelay-stage/kit.tgz
+adb push release/cellrelay-qdc507-0.9.15.tar.gz /usrdata/cellrelay-stage/kit.tgz
 adb shell 'cd /usrdata/cellrelay-stage && tar -xzf kit.tgz && sh install.sh check /usrdata/cellrelay'
 ```
 
@@ -40,7 +40,7 @@ adb shell 'cd /usrdata/cellrelay-stage && tar -xzf kit.tgz && sh install.sh chec
 adb shell 'cd /usrdata/cellrelay-stage && sh install.sh install /usrdata/cellrelay'
 ```
 
-放入语音驱动（以从旧目录复制为例，你的文件在别处就换成对应路径）：
+用 0.9.15 及以后的新安装包时，驱动已经随安装自动放好，可以跳过这一步。只有用旧安装包或者驱动文件不在时，才需要手动放入（以从 module-web 的旧目录复制为例，你的文件在别处就换成对应路径）：
 
 ```sh
 adb shell 'mkdir -p /usrdata/cellrelay/voice && cp /usrdata/qdc-web/standalone/voice/qdc507_*.ko /usrdata/cellrelay/voice/ && chmod 600 /usrdata/cellrelay/voice/*'
@@ -117,10 +117,11 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 - 安卓 0.3.4（测试版）：待机省电改造——去掉常驻唤醒锁，心跳改用 root 唤醒闹钟。
 - 安卓 0.3.3（测试版）：修复锁屏、退后台后离线；显示运营商与信号。
 - 安卓 0.3.2（测试版）：首次公开发布。修复通话时对方听到的声音断断续续，修复转发短信超时。
+- 0.9.15：安装包内置通话所需的两个语音驱动，新装和升级时自动放进 `voice/` 并加载，不用再另外准备；网页刷写的“通话声音”会直接检查加载状态。
 - 0.9.14：通话缓冲按线路好坏自动调节，线路好时延迟更低，变差时自动加深；丢失的声音顺着前面的音接上，不再是一段空白；网络中断恢复后不再多出一截延迟。通话中网卡地址变化时，会把新地址告诉 iPhone，音频可以当场换路（需 iPhone App 1.10.0 起）。USB 直连的监听异常结束后会自动恢复。
 - 0.9.13：来电号码在网卡上分别为每部已配对的 iPhone 加密，随来电推送送达，中转服务器看不到号码；iPhone App 1.9.0 起，系统来电界面一出现就能显示号码，旧版 App 照常使用。运行日志增加通话上行的诊断信息，便于排查对方听不清的问题。包含 0.9.11、0.9.12 的改动。
 - 0.9.10：修复通话时对方听到你的声音断断续续。iPhone 每 100 毫秒交一批声音，网卡旧版本在两批之间的空档里补静音，约八分之一的声音被顶掉；现在网卡按自己的节拍均匀送出。
 
 ## 许可
 
-安装包可免费使用，见 [LICENSE](LICENSE)。包里用到的 curl、mbedTLS、musl 和 Zig 运行时，各自的许可证在安装包的 `licenses/` 目录。语音驱动属于模块厂商，不在本项目范围内。
+安装包可免费使用，见 [LICENSE](LICENSE)。包里用到的 curl、mbedTLS、musl 和 Zig 运行时，各自的许可证在安装包的 `licenses/` 目录。安装包还带着通话用的两个内核驱动 `qdc507_aprv3.ko`、`qdc507_voice.ko`（取自 dadianhua module-web 0.3.43，自带 GPL v2 标记）：来源和校验值见 `licenses/voice-drivers.txt`，GPL v2 全文见 `licenses/GPL-2.0.txt`；它们的对应源码目前没有找到，不属于本项目代码。
