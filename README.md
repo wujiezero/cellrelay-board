@@ -12,9 +12,9 @@
 
 ## 刷写
 
-最新版本是 0.9.13（`release/latest.json` 里记着当前版本和校验值）。也可以直接用网页刷写：用 Chrome 或 Edge 打开 [cellrelay.cihsaka.com/board](https://cellrelay.cihsaka.com/board/)，网卡接电脑后点“连接网卡”“安装或更新”。
+最新版本是 0.9.14（`release/latest.json` 里记着当前版本和校验值）。也可以直接用网页刷写：用 Chrome 或 Edge 打开 [cellrelay.cihsaka.com/board](https://cellrelay.cihsaka.com/board/)，网卡接电脑后点“连接网卡”“安装或更新”。
 
-手动刷写时，下载 [`release/cellrelay-qdc507-0.9.13.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
+手动刷写时，下载 [`release/cellrelay-qdc507-0.9.14.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
 
 ```sh
 (cd release && shasum -a 256 -c SHA256SUMS)
@@ -30,7 +30,7 @@ adb devices -l
 
 ```sh
 adb shell 'umask 077 && mkdir -p /usrdata/cellrelay-stage'
-adb push release/cellrelay-qdc507-0.9.13.tar.gz /usrdata/cellrelay-stage/kit.tgz
+adb push release/cellrelay-qdc507-0.9.14.tar.gz /usrdata/cellrelay-stage/kit.tgz
 adb shell 'cd /usrdata/cellrelay-stage && tar -xzf kit.tgz && sh install.sh check /usrdata/cellrelay'
 ```
 
@@ -117,6 +117,7 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 - 安卓 0.3.4（测试版）：待机省电改造——去掉常驻唤醒锁，心跳改用 root 唤醒闹钟。
 - 安卓 0.3.3（测试版）：修复锁屏、退后台后离线；显示运营商与信号。
 - 安卓 0.3.2（测试版）：首次公开发布。修复通话时对方听到的声音断断续续，修复转发短信超时。
+- 0.9.14：通话缓冲按线路好坏自动调节，线路好时延迟更低，变差时自动加深；丢失的声音顺着前面的音接上，不再是一段空白；网络中断恢复后不再多出一截延迟。通话中网卡地址变化时，会把新地址告诉 iPhone，音频可以当场换路（需 iPhone App 1.10.0 起）。USB 直连的监听异常结束后会自动恢复。
 - 0.9.13：来电号码在网卡上分别为每部已配对的 iPhone 加密，随来电推送送达，中转服务器看不到号码；iPhone App 1.9.0 起，系统来电界面一出现就能显示号码，旧版 App 照常使用。运行日志增加通话上行的诊断信息，便于排查对方听不清的问题。包含 0.9.11、0.9.12 的改动。
 - 0.9.10：修复通话时对方听到你的声音断断续续。iPhone 每 100 毫秒交一批声音，网卡旧版本在两批之间的空档里补静音，约八分之一的声音被顶掉；现在网卡按自己的节拍均匀送出。
 
