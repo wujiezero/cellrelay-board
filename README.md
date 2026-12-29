@@ -79,7 +79,7 @@ adb shell 'rm -rf /usrdata/cellrelay-stage; sync; reboot'
 adb shell 'tail -n 30 /usrdata/cellrelay/agent.log'
 ```
 
-正常时能看到 `USB pairing listening`、`voice: drivers loaded and VoLTE calibration sent` 和 `modem watch started`。
+正常时能看到 `local listener on <接口> <地址>:7780 (pairing and local links)`、`voice: drivers loaded and VoLTE calibration sent` 和 `modem watch started`。
 
 ## 配对
 
@@ -96,6 +96,8 @@ adb shell '/usrdata/cellrelay/cellrelay.init stop'
 adb shell 'cd /usrdata/cellrelay-stage && tar -xzf kit.tgz && sh install.sh upgrade /usrdata/cellrelay'
 adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay-agent'
 ```
+
+0.9.16 起建议同时把 iPhone 上的 CellRelay App 更新到 1.10.0 (33) 或更新版本，两端配合改善通话回声、削顶与自动模式杂音。
 
 卸载：`cellrelay.init stop`，按上面的方法临时改可写后删除 `/etc/rc5.d/S99cellrelay-agent`，再删除 `/usrdata/cellrelay`。
 
