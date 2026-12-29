@@ -12,9 +12,9 @@
 
 ## 刷写
 
-最新版本是 0.9.15（`release/latest.json` 里记着当前版本和校验值）。也可以直接用网页刷写：用 Chrome 或 Edge 打开 [cellrelay.cihsaka.com/board](https://cellrelay.cihsaka.com/board/)，网卡接电脑后点“连接网卡”“安装或更新”。
+最新版本是 0.9.16（`release/latest.json` 里记着当前版本和校验值）。也可以直接用网页刷写：用 Chrome 或 Edge 打开 [cellrelay.cihsaka.com/board](https://cellrelay.cihsaka.com/board/)，网卡接电脑后点“连接网卡”“安装或更新”。
 
-手动刷写时，下载 [`release/cellrelay-qdc507-0.9.15.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
+手动刷写时，下载 [`release/cellrelay-qdc507-0.9.16.tar.gz`](release/) 并核对校验值（见 `release/SHA256SUMS`）：
 
 ```sh
 (cd release && shasum -a 256 -c SHA256SUMS)
@@ -30,7 +30,7 @@ adb devices -l
 
 ```sh
 adb shell 'umask 077 && mkdir -p /usrdata/cellrelay-stage'
-adb push release/cellrelay-qdc507-0.9.15.tar.gz /usrdata/cellrelay-stage/kit.tgz
+adb push release/cellrelay-qdc507-0.9.16.tar.gz /usrdata/cellrelay-stage/kit.tgz
 adb shell 'cd /usrdata/cellrelay-stage && tar -xzf kit.tgz && sh install.sh check /usrdata/cellrelay'
 ```
 
@@ -111,6 +111,7 @@ adb shell '/usrdata/cellrelay/cellrelay.init start; sleep 3; ps | grep cellrelay
 
 ## 版本记录
 
+- 0.9.16：修复 QDC507 通话上行音频的 ALSA XRUN 误报与预填不足：开播前推迟到收到首帧上行数据后再分次预填约 192 ms 静音，XRUN 恢复路径同样处理；需 iPhone App 1.10.0 (33) 起配合修复回声、削顶与自动模式杂音。
 - 安卓 0.3.7（测试版）：来电号码在手机上分别为每部已配对的 iPhone 加密，随来电推送送达，中转服务器看不到号码，iPhone App 1.9.0 起系统来电界面一出现就能显示号码；换成与 iPhone 版一致的双听筒图标。
 - 安卓 0.3.6（测试版，未单独发布）：高清通话按 16 kHz 传输，对方声音不再发闷（需 iPhone App 1.8.0 起）；修复部分通话里 iPhone 一侧的声音被误删。
 - 安卓 0.3.5（测试版）：转发功能开关与多彩界面；待机唤醒锁用完即放；通话延迟降低，通话音频可走 v4 UDP 直连。
